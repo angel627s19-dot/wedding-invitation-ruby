@@ -34,7 +34,24 @@ export function App() {
   }, []);
 
   useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  }, []);
+
+  useEffect(() => {
     document.body.style.overflow = revealed ? '' : 'hidden';
+    if (revealed) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+      const raf = requestAnimationFrame(() => window.scrollTo({ top: 0, left: 0, behavior: 'auto' }));
+      const t = window.setTimeout(() => window.scrollTo({ top: 0, left: 0, behavior: 'auto' }), 80);
+      return () => {
+        cancelAnimationFrame(raf);
+        clearTimeout(t);
+        document.body.style.overflow = '';
+      };
+    }
     return () => {
       document.body.style.overflow = '';
     };

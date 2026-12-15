@@ -46,7 +46,7 @@ export function InvitationReveal({ active }: InvitationRevealProps) {
     <section
       id="invitation-reveal"
       aria-label="Cinematic Invitation Reveal"
-      className="relative flex h-[100dvh] w-full items-center justify-center overflow-hidden bg-[#160206]"
+      className="relative flex min-h-[100dvh] w-full items-stretch justify-center overflow-hidden bg-[#160206]"
     >
       {/* Desktop ambient blurred flanking curtains */}
       <div
@@ -65,17 +65,17 @@ export function InvitationReveal({ active }: InvitationRevealProps) {
 
       {/* Centered Theatrical Spotlight Column (edge-to-edge on mobile, safe width on Duo/Tablet/Desktop) */}
       <div
-        className="relative flex h-full w-full md:w-[clamp(340px,56.25vh,430px)] flex-col items-center justify-start overflow-hidden bg-[#120408]"
+        className="relative flex min-h-[100dvh] w-full md:w-[clamp(340px,56.25vh,430px)] flex-col items-center justify-start overflow-hidden bg-[#120408]"
         style={{ boxShadow: '0 0 90px 32px rgba(14, 1, 4, 0.92)' }}
       >
-        {/* Couple Spotlight Positioned Cleanly in Lower Stage so Typography Never Collides with Faces */}
+        {/* Full-height Couple Spotlight anchored to bottom so full gown & spotlight floor show cleanly */}
         <motion.img
           src={weddingData.assets.coupleSpotlight}
           alt={`${weddingData.couple.brideFirstName} and ${weddingData.couple.groomFirstName}`}
           initial={{ scale: 1.08 }}
           animate={opened ? { scale: 1.0 } : { scale: 1.08 }}
           transition={{ duration: 4.5, ease: [0.16, 1, 0.3, 1] }}
-          className="absolute inset-x-0 bottom-0 h-[68%] w-full object-cover object-top"
+          className="absolute inset-0 h-full w-full object-cover object-bottom"
         />
 
         {/* Upper Dark Stage Mask & Soft Seamless Blend Over Spotlight */}
@@ -84,7 +84,7 @@ export function InvitationReveal({ active }: InvitationRevealProps) {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'linear-gradient(to bottom, #120408 0%, #120408 26%, rgba(18, 4, 8, 0.78) 44%, rgba(18, 4, 8, 0.16) 66%, rgba(18, 4, 8, 0.85) 100%)',
+              'linear-gradient(to bottom, rgba(18, 4, 8, 0.88) 0%, rgba(18, 4, 8, 0.56) 28%, rgba(18, 4, 8, 0.14) 54%, rgba(18, 4, 8, 0.08) 78%, rgba(18, 4, 8, 0.88) 100%)',
           }}
         />
 
@@ -113,8 +113,8 @@ export function InvitationReveal({ active }: InvitationRevealProps) {
           <div className="absolute inset-0 bg-gradient-to-l from-[#120205]/55 via-transparent to-[#120205]/45" />
         </div>
 
-        {/* Overlaid Editorial Typography sitting cleanly above the couple */}
-        <div className="relative z-20 flex w-full flex-col items-center px-6 pt-8 sm:pt-10 text-center">
+        {/* Overlaid Editorial Typography sitting cleanly in upper spotlight mist */}
+        <div className="relative z-20 flex w-full flex-col items-center px-6 pt-6 pb-8 sm:pt-8 text-center">
           <motion.p
             initial={{ opacity: 0, y: 10 }}
             animate={opened ? { opacity: 0.95, y: 0 } : { opacity: 0, y: 10 }}

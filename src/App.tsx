@@ -18,6 +18,7 @@ export function App() {
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const fadeTimerRef = useRef<number | null>(null);
+  const userPausedRef = useRef(false);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -45,15 +46,15 @@ export function App() {
     }
     fadeTimerRef.current = window.setInterval(() => {
       const diff = target - audio.volume;
-      if (Math.abs(diff) <= 0.03) {
+      if (Math.abs(diff) <= 0.04) {
         audio.volume = target;
         if (fadeTimerRef.current !== null) window.clearInterval(fadeTimerRef.current);
         fadeTimerRef.current = null;
         if (target === 0) audio.pause();
       } else {
-        audio.volume = Math.max(0, Math.min(1, audio.volume + Math.sign(diff) * 0.03));
+        audio.volume = Math.max(0, Math.min(1, audio.volume + Math.sign(diff) * 0.04));
       }
-    }, 45);
+    }, 40);
   }, []);
 
   const ensureAudio = useCallback(() => {
@@ -61,8 +62,8 @@ export function App() {
     if (!audioRef.current) {
       const audio = new Audio(weddingData.audio.src);
       audio.loop = true;
-      audio.volume = 0;
-      audio.preload = 'none';
+      audio.volume = 0.55;
+      audio.preload = 'auto';
       audio.addEventListener('error', () => {
         setIsPlaying(false);
       });
@@ -71,34 +72,72 @@ export function App() {
     return audioRef.current;
   }, []);
 
-  const startAudioOnInteract = useCallback(() => {
+  const attemptAutoplay = useCallback(() => {
+    if (userPausedRef.current) return;
     const audio = ensureAudio();
-    if (!audio || isPlaying) return;
-    audio.volume = 0;
+    if (!audio || !audio.paused) return;
+
+    audio.volume = 0.55;
     audio
       .play()
       .then(() => {
         setIsPlaying(true);
-        fadeVolumeTo(audio, 0.42);
       })
       .catch(() => {
-        // Browsers may require a direct click/tap; MusicPlayer toggle handles manual start anytime
+        // Browser autoplay policy blocked unmuted audio before user gesture;
+        // the first pointer/touch/click listener below will start it immediately.
+        setIsPlaying(false);
       });
-  }, [ensureAudio, fadeVolumeTo, isPlaying]);
+  }, [ensureAudio]);
+
+  // Attempt immediate unmuted autoplay on open AND unlock cleanly on the very first touch/pointer gesture if browser blocks it
+  useEffect(() => {
+    if (!weddingData.audio.enabled) return;
+
+    attemptAutoplay();
+
+    const unlockOnGesture = () => {
+      if (userPausedRef.current) return;
+      const audio = ensureAudio();
+      if (audio && audio.paused) {
+        audio.volume = 0.55;
+        audio
+          .play()
+          .then(() => {
+            setIsPlaying(true);
+          })
+          .catch(() => {});
+      }
+    };
+
+    window.addEventListener('pointerdown', unlockOnGesture, { capture: true, passive: true });
+    window.addEventListener('touchstart', unlockOnGesture, { capture: true, passive: true });
+    window.addEventListener('click', unlockOnGesture, { capture: true, passive: true });
+    window.addEventListener('keydown', unlockOnGesture, { capture: true, passive: true });
+
+    return () => {
+      window.removeEventListener('pointerdown', unlockOnGesture, { capture: true });
+      window.removeEventListener('touchstart', unlockOnGesture, { capture: true });
+      window.removeEventListener('click', unlockOnGesture, { capture: true });
+      window.removeEventListener('keydown', unlockOnGesture, { capture: true });
+    };
+  }, [attemptAutoplay, ensureAudio]);
 
   const toggleAudio = useCallback(() => {
     const audio = ensureAudio();
     if (!audio) return;
     if (isPlaying) {
+      userPausedRef.current = true;
       setIsPlaying(false);
       fadeVolumeTo(audio, 0);
     } else {
+      userPausedRef.current = false;
       audio.volume = 0;
       audio
         .play()
         .then(() => {
           setIsPlaying(true);
-          fadeVolumeTo(audio, 0.42);
+          fadeVolumeTo(audio, 0.55);
         })
         .catch(() => setIsPlaying(false));
     }
@@ -139,7 +178,7 @@ export function App() {
         {!revealed && (
           <GlitterOpening
             key="glitter-opening"
-            onFirstInteract={startAudioOnInteract}
+            onFirstInteract={attemptAutoplay}
             onReveal={handleReveal}
           />
         )}

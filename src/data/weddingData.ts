@@ -92,10 +92,6 @@ export interface WeddingDataConfig {
     topPrompt: string;
     bottomHeadline: string;
     bottomSubtext: string;
-    micButtonLabel: string;
-    micExplainTitle: string;
-    micExplainBody: string;
-    micBlowPrompt: string;
     fallbackLabel: string;
   };
   screen02Reveal: {
@@ -240,14 +236,9 @@ export const weddingData: WeddingDataConfig = {
   },
   screen01Glitter: {
     topPrompt: 'An invitation is hiding under the glitter',
-    bottomHeadline: 'Blow on the glitter',
-    bottomSubtext: 'or simply tap & brush across the ruby shimmer',
-    micButtonLabel: 'Tap here, then blow',
-    micExplainTitle: 'Enable Blow-to-Reveal',
-    micExplainBody:
-      'Grant temporary microphone access so a gentle breath scatters the ruby glitter. Audio is analyzed locally in your browser and never recorded.',
-    micBlowPrompt: 'One gentle breath is enough…',
-    fallbackLabel: 'Tap to reveal',
+    bottomHeadline: 'Touch the glitter',
+    bottomSubtext: 'Slide your finger on the glitter or tap to see the invitation',
+    fallbackLabel: 'Tap to see the invitation',
   },
   screen02Reveal: {
     familyLine: 'TOGETHER WITH THEIR FAMILIES',

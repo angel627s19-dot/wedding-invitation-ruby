@@ -1,0 +1,201 @@
+@import "tailwindcss";
+@import "./animations.css";
+
+:root {
+  --ruby-red: #9E102B;
+  --deep-burgundy: #500817;
+  --bordeaux: #681326;
+  --velvet-wine: #321018;
+  --champagne-gold: #D6B779;
+  --warm-ivory: #F7F0E8;
+  --midnight-black: #120D10;
+  --soft-rose: #C99491;
+  --ink-ruby: #3B0710;
+
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-title: 'Playfair Display', Georgia, serif;
+  --font-script: 'Corinthia', 'Great Vibes', cursive;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--midnight-black);
+    color: var(--warm-ivory);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--midnight-black);
+    color: var(--warm-ivory);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-title {
+  font-family: var(--font-title);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.font-sans-ui {
+  font-family: var(--font-sans);
+}
+
+/* Champagne gold metallic foil text */
+.gold-foil-text {
+  background: linear-gradient(
+    135deg,
+    #f7e8cb 0%,
+    #d6b779 28%,
+    #f3dcae 52%,
+    #b7904e 76%,
+    #ebd29e 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Ruby stationery paper texture with subtle organic tooth */
+.ruby-paper-card {
+  background-color: #f9f2ea;
+  background-image:
+    radial-gradient(circle at 20% 18%, rgba(255, 255, 255, 0.72), transparent 55%),
+    linear-gradient(170deg, #fdf9f4 0%, #f3eae0 100%);
+  color: var(--ink-ruby);
+  box-shadow:
+    0 24px 70px rgba(18, 13, 16, 0.58),
+    0 4px 16px rgba(18, 13, 16, 0.3);
+}
+
+/* Embossed pearl stationery section */
+.section-pearl {
+  background-color: #f4e9e1;
+  background-image:
+    linear-gradient(rgba(247, 238, 230, 0.56), rgba(247, 238, 230, 0.58)),
+    url('/images/emboss.jpg');
+  background-size: auto, 420px auto;
+  background-position: center, center top;
+  color: var(--ink-ruby);
+}
+
+/* Scalloped white lace edge trims sitting in the dark border ~5mm outside the pearl paper */
+.lace-edge-top,
+.lace-edge-bottom {
+  position: relative;
+  z-index: 20;
+  height: 70px;
+  width: 100%;
+  background-repeat: repeat-x, no-repeat;
+  background-size: 260px 70px, 100% 100%;
+  pointer-events: none;
+}
+
+.lace-edge-top {
+  margin-top: -48px;
+  margin-bottom: -10px;
+  background-image:
+    url('/images/lace-trim.webp'),
+    linear-gradient(to top, #160206 0%, #160206 78%, transparent 78%);
+  transform: scaleY(-1);
+}
+
+.lace-edge-bottom {
+  margin-top: -10px;
+  margin-bottom: -48px;
+  background-image:
+    url('/images/lace-trim.webp'),
+    linear-gradient(to bottom, transparent 0%, transparent 22%, #160206 22%, #160206 100%);
+  transform: none;
+}
+
+/* Velvet and silk dark section shading */
+.section-silk {
+  background-color: var(--deep-burgundy);
+  background-image:
+    linear-gradient(to bottom, var(--midnight-black) 0%, rgba(80, 8, 23, 0.28) 14%, rgba(80, 8, 23, 0.28) 86%, var(--midnight-black) 100%),
+    url('/images/silk.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+.section-velvet {
+  background-color: var(--velvet-wine);
+  background-image:
+    linear-gradient(to bottom, var(--midnight-black) 0%, rgba(50, 16, 24, 0.35) 14%, rgba(50, 16, 24, 0.35) 86%, var(--midnight-black) 100%),
+    url('/images/velvet.jpg');
+  background-size: auto, 380px auto;
+  background-repeat: no-repeat, repeat;
+  background-position: center, center;
+}
+
+.ruby-glass-pill {
+  background: linear-gradient(155deg, rgba(104, 19, 38, 0.55) 0%, rgba(18, 13, 16, 0.85) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(214, 183, 121, 0.35);
+}
+
+/* 3D Book Perspective Helpers */
+.book-perspective {
+  perspective: 1600px;
+}
+
+.book-leaf {
+  transform-style: preserve-3d;
+  transform-origin: top center;
+  transition: transform 0.9s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+.book-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.book-face-back {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: rotateX(180deg);
+}
+
+@media (min-width: 768px) {
+  .book-leaf {
+    transform-origin: left center;
+  }
+  .book-face-back {
+    transform: rotateY(180deg);
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .book-leaf {
+    transition-duration: 0.05s !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.custom-cursor-active,
+  body.custom-cursor-active * {
+    cursor: none !important;
+  }
+}

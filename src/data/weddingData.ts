@@ -231,7 +231,7 @@ export const weddingData: WeddingDataConfig = {
     candlelightTable: '/images/story-lounge.jpg',
     invitationStationery: '/images/gallery-flatlay.jpg',
     venueImage: '/images/table-red.jpg',
-    coupleSpotlight: '/images/couple-spotlight.jpg',
+    coupleSpotlight: '/images/film-ruby-last.jpg',
     coupleEditorial: '/images/couple-editorial.jpg',
   },
   screen01Glitter: {
